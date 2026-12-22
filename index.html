@@ -10,26 +10,22 @@
   <style>
     :root {
       --bg: #07090e;
-      --surface: rgba(255, 255, 255, 0.04);
-      --border: rgba(255, 255, 255, 0.1);
+      --surface: rgba(15, 20, 32, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #38bdf8;
       --accent-2: #6366f1;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Inter', sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
       overflow-x: hidden;
     }
 
@@ -37,32 +33,33 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      overflow: hidden;
       pointer-events: none;
     }
     .blob {
       position: absolute;
       border-radius: 50%;
       filter: blur(110px);
-      opacity: 0.25;
+      opacity: 0.22;
       animation: float 16s infinite alternate ease-in-out;
     }
     .blob-1 { width: 520px; height: 520px; background: var(--accent-2); top: -120px; left: -120px; }
     .blob-2 { width: 460px; height: 460px; background: var(--accent); bottom: -100px; right: -100px; animation-delay: -6s; }
     @keyframes float {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(60px, 40px) scale(1.12); }
+      100% { transform: translate(50px, 30px) scale(1.1); }
     }
 
+    /* Barra de navegación fija */
     nav {
       position: fixed;
       top: 0;
+      left: 0;
       width: 100%;
       z-index: 100;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.1rem 8%;
+      padding: 1rem 6%;
       background: rgba(7, 9, 14, 0.78);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -70,181 +67,174 @@
     .logo {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: -0.5px;
+      font-size: 1.2rem;
       color: #fff;
-      text-decoration: none;
+      cursor: pointer;
     }
     .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 1.8rem; }
-    .nav-links a {
+    .nav-links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
-      text-decoration: none;
+      font-family: inherit;
       font-size: 0.9rem;
-      transition: color 0.3s;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
     }
-    .nav-links a:hover { color: #fff; }
+    .nav-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .nav-btn.active {
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+    }
 
-    section {
-      padding: 6.5rem 8%;
-      max-width: 1200px;
+    /* Sistema de pestañas */
+    .tab-page {
+      display: none;
+      animation: tabFade 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-page.active { display: block; }
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* PESTAÑA 1: INICIO (PORTADA A PANTALLA COMPLETA) */
+    #tab-inicio.active {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 6vh;
+      background-image: linear-gradient(to top, rgba(7, 9, 14, 0.85) 0%, rgba(7, 9, 14, 0.25) 45%, rgba(7, 9, 14, 0.55) 100%), url('portada.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .home-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      padding: 0 1.5rem;
+    }
+
+    /* Contenedor de pestañas interiores */
+    .inner-section {
+      max-width: 1150px;
       margin: 0 auto;
+      padding: 6.5rem 6% 4rem;
     }
     h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
     .section-tag {
       display: inline-block;
       color: var(--accent);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 2px;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
     .section-title {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      margin-bottom: 2.5rem;
-      line-height: 1.15;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      margin-bottom: 2rem;
     }
 
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding-top: 6.5rem;
-      gap: 2rem;
-      text-align: center;
-    }
-    .portada-wrap {
-      width: 100%;
-      max-width: 1050px;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
-      transition: transform 0.5s ease, box-shadow 0.5s ease;
-    }
-    .portada-wrap:hover {
-      transform: translateY(-4px) scale(1.01);
-      box-shadow: 0 30px 80px rgba(56, 189, 248, 0.22);
-    }
-    .portada-img {
-      width: 100%;
-      display: block;
-      object-fit: cover;
-    }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    /* Botones */
     .btn {
-      padding: 0.85rem 1.7rem;
+      padding: 0.8rem 1.5rem;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       text-decoration: none;
-      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      border: 1px solid transparent;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      font-family: inherit;
     }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      box-shadow: 0 0 25px rgba(56, 189, 248, 0.28);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.3);
     }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.45);
-    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(56, 189, 248, 0.5); }
     .btn-outline {
-      border: 1px solid var(--border);
+      border-color: var(--border);
       color: #fff;
-      background: var(--surface);
+      background: rgba(15, 20, 32, 0.75);
+      backdrop-filter: blur(10px);
     }
-    .btn-outline:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-    }
+    .btn-outline:hover { transform: translateY(-3px); border-color: var(--accent); }
 
+    /* Tarjetas */
     .glass-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 2rem;
+      padding: 1.8rem;
       backdrop-filter: blur(12px);
-      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.3s, border-color 0.3s;
     }
-    .glass-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 0.75fr 1.25fr;
-      gap: 2rem;
-      align-items: center;
-    }
-    .profile-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 1rem;
-    }
-    .profile-avatar {
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid rgba(56, 189, 248, 0.55);
-      box-shadow: 0 0 35px rgba(56, 189, 248, 0.25);
-    }
-
+    .glass-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.4); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
 
-    .skill-item { margin-bottom: 1.2rem; }
-    .skill-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      margin-bottom: 0.4rem;
+    /* Sobre mí */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 1.8rem;
+      align-items: start;
+      margin-bottom: 2rem;
     }
-    .skill-bar {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 99px;
-      overflow: hidden;
+    .profile-card { text-align: center; }
+    .profile-avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(56, 189, 248, 0.55);
+      margin-bottom: 1rem;
     }
+    .skill-item { margin-bottom: 1rem; }
+    .skill-header { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 0.35rem; }
+    .skill-bar { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
     .skill-fill {
       height: 100%;
-      width: 0;
       border-radius: 99px;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .timeline-item {
       border-left: 2px solid rgba(56, 189, 248, 0.4);
-      padding-left: 1.5rem;
-      margin-bottom: 2rem;
+      padding-left: 1.3rem;
+      margin-bottom: 1.6rem;
       position: relative;
     }
     .timeline-item::before {
       content: '';
       position: absolute;
-      left: -7px;
+      left: -6px;
       top: 6px;
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
     }
-    .timeline-date { color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+    .timeline-date { color: var(--accent); font-size: 0.82rem; font-weight: 600; }
 
+    /* Vídeo */
     .video-container {
       position: relative;
       padding-bottom: 56.25%;
@@ -252,38 +242,52 @@
       overflow: hidden;
       border-radius: 16px;
       border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      margin-bottom: 2rem;
     }
-    .video-container iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
+    .video-container iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* Blog editable */
+    .blog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .blog-editor {
+      display: none;
+      margin-bottom: 2rem;
+    }
+    .blog-editor.open { display: block; }
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .field input, .field textarea {
       width: 100%;
-      height: 100%;
-      border: 0;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(7, 9, 14, 0.8);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
     }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .post-card img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+    }
+    .post-meta { font-size: 0.8rem; color: var(--accent); margin-bottom: 0.4rem; }
+    .posts-list { display: flex; flex-direction: column; gap: 1.5rem; }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 3rem 8%;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 820px) {
+    @media (max-width: 780px) {
       .about-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+      nav { padding: 0.8rem 4%; }
+      .nav-btn { padding: 0.4rem 0.65rem; font-size: 0.82rem; }
     }
   </style>
 </head>
@@ -294,200 +298,264 @@
   </div>
 
   <nav>
-    <a href="#" class="logo">DANIEL<span>.</span>ZAHAREIA</a>
+    <div class="logo" onclick="openTab('inicio')">DANIEL<span>.</span>ZAHAREIA</div>
     <div class="nav-links">
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#cv">CV Infográfico</a>
-      <a href="#video-cv">Vídeo CV</a>
-      <a href="#documentos">Recursos</a>
-      <a href="#blog">Blog</a>
-      <a href="#contacto">Contacto</a>
+      <button class="nav-btn active" data-tab="inicio" onclick="openTab('inicio')">Inicio</button>
+      <button class="nav-btn" data-tab="sobre-mi" onclick="openTab('sobre-mi')">Sobre mí</button>
+      <button class="nav-btn" data-tab="recursos" onclick="openTab('recursos')">Recursos</button>
+      <button class="nav-btn" data-tab="blog" onclick="openTab('blog')">Blog</button>
+      <button class="nav-btn" data-tab="contacto" onclick="openTab('contacto')">Contacto</button>
     </div>
   </nav>
 
-  <!-- PORTADA (DIAPOSITIVA 1 DEL PORTFOLIO) -->
-  <section class="hero">
-    <div class="portada-wrap reveal visible">
-      <img src="portada.png" alt="Portada Portfolio Daniel Zahareia" class="portada-img" />
-    </div>
-    <div class="btn-group reveal visible">
-      <a href="CV_Daniel_Zahareia.pdf" target="_blank" class="btn btn-primary">Ver CV en PDF</a>
-      <a href="#video-cv" class="btn btn-outline">Ver Vídeo CV</a>
-      <a href="https://www.linkedin.com/in/danicz1" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+  <!-- PESTAÑA 1: INICIO (SOLO LA PORTADA A PANTALLA COMPLETA) -->
+  <section id="tab-inicio" class="tab-page active">
+    <div class="home-actions">
+      <button class="btn btn-primary" onclick="openTab('sobre-mi')">Sobre mí</button>
+      <button class="btn btn-outline" onclick="openTab('recursos')">Recursos y CV</button>
+      <button class="btn btn-outline" onclick="openTab('blog')">Blog</button>
+      <button class="btn btn-outline" onclick="openTab('contacto')">Contacto</button>
     </div>
   </section>
 
-  <!-- ACERCA DE MÍ -->
-  <section id="sobre-mi" class="reveal">
-    <span class="section-tag">Perfil Personal</span>
-    <h2 class="section-title">Acerca de mí</h2>
-    <div class="about-grid">
-      <div class="glass-card profile-card">
-        <img src="foto_perfil.jpg" alt="Daniel Zahareia" class="profile-avatar" />
-        <h3>Daniel Claudio Zahareia Nalbea</h3>
-        <p style="color: var(--accent); font-size: 0.9rem;">Doble Grado Ing. Datos e Ing. Telemática</p>
-        <p style="color: var(--muted); font-size: 0.88rem;">Universidad Politécnica de Madrid (2024 – 2029)</p>
+  <!-- PESTAÑA 2: SOBRE MÍ -->
+  <section id="tab-sobre-mi" class="tab-page">
+    <div class="inner-section">
+      <span class="section-tag">Perfil Personal</span>
+      <h2 class="section-title">Acerca de mí</h2>
+      <div class="about-grid">
+        <div class="glass-card profile-card">
+          <img src="foto_perfil.jpg" alt="Daniel Zahareia" class="profile-avatar" onerror="this.style.display='none'" />
+          <h3>Daniel Claudio Zahareia Nalbea</h3>
+          <p style="color: var(--accent); font-size: 0.9rem; margin-top: 0.3rem;">Doble Grado Ing. Datos e Ing. Telemática</p>
+          <p style="color: var(--muted); font-size: 0.85rem;">Universidad Politécnica de Madrid (2024 – 2029)</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="glass-card">
+            <h3>Enfoque y liderazgo</h3>
+            <p style="color: var(--muted); margin-top: 0.6rem;">
+              Soy una persona muy enérgica, proactiva y perfeccionista. Como trabajador soy ordenado y busco siempre la máxima eficiencia. En equipo me desenvuelvo cómodamente en el rol de líder, combinando habilidades sociales con conocimientos técnicos. He ejercido como delegado de grupo en la universidad, gestionando personas y cumpliendo objetivos.
+            </p>
+          </div>
+          <div class="glass-card">
+            <h3>Motivación y disciplina</h3>
+            <p style="color: var(--muted); margin-top: 0.6rem;">
+              Nací y me crié en España, de padres rumanos, lo que me permite dominar ambos idiomas con fluidez y tener facilidad para aprender otros. Traslado la disciplina adquirida como deportista y árbitro de baloncesto a cada proyecto técnico.
+            </p>
+          </div>
+        </div>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+      <div class="grid-2">
         <div class="glass-card">
-          <h3>Enfoque y liderazgo</h3>
-          <p style="color: var(--muted); margin-top: 0.6rem;">
-            Soy una persona muy enérgica, proactiva y perfeccionista. Como trabajador soy ordenado y me encanta realizar las tareas de la manera más eficiente posible. Al trabajar en grupo me desenvuelvo cómodamente en el rol de líder, ya que combino habilidades sociales con los conocimientos técnicos necesarios para dirigir a un equipo. He ejercido como delegado de grupo en la universidad, gestionando personas y cumpliendo objetivos.
-          </p>
+          <h3 style="margin-bottom: 1.2rem;">Experiencia y Educación</h3>
+          <div class="timeline-item">
+            <div class="timeline-date">2026 – Actualidad</div>
+            <h4>Árbitro de Baloncesto — FBM</h4>
+            <p style="color: var(--muted); font-size: 0.9rem;">Trabajo en equipo, organización, ética de trabajo y toma de decisiones bajo presión.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2024 – 2029</div>
+            <h4>Doble Grado Ing. Datos e Ing. Telemática — UPM</h4>
+            <p style="color: var(--muted); font-size: 0.9rem;">Bases de datos, programación, redes y comunicación técnica.</p>
+          </div>
+          <div class="timeline-item" style="margin-bottom: 0;">
+            <div class="timeline-date">2024 – 2025</div>
+            <h4>Profesor Particular — Colegio Montserrat</h4>
+            <p style="color: var(--muted); font-size: 0.9rem;">Apoyo académico en Educación Secundaria.</p>
+          </div>
         </div>
         <div class="glass-card">
-          <h3>Motivación y disciplina</h3>
-          <p style="color: var(--muted); margin-top: 0.6rem;">
-            Nací y me crié en España, de padres rumanos, lo que me permite dominar ambos idiomas con fluidez y tener facilidad para aprender otros. Traslado la disciplina adquirida como deportista y árbitro de baloncesto a cada proyecto técnico.
-          </p>
+          <h3 style="margin-bottom: 1.2rem;">Habilidades e Idiomas</h3>
+          <div class="skill-item"><div class="skill-header"><span>Liderazgo y Gestión</span><span>95%</span></div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Comunicación Profesional</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Resolución de Problemas</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Bases de Datos y Programación</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Español / Rumano</span><span>Nativo</span></div><div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Inglés</span><span>C1</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+          <div class="skill-item" style="margin-bottom:0;"><div class="skill-header"><span>Francés</span><span>B1</span></div><div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CV INFOGRÁFICO -->
-  <section id="cv" class="reveal">
-    <span class="section-tag">Datos y Trayectoria</span>
-    <h2 class="section-title">CV Infográfico</h2>
-    <div class="grid-2">
-      <div class="glass-card">
-        <h3 style="margin-bottom: 1.5rem;">Experiencia y Educación</h3>
-        <div class="timeline-item">
-          <div class="timeline-date">2026 – Actualidad</div>
-          <h4>Árbitro de Baloncesto — FBM</h4>
-          <p style="color: var(--muted); font-size: 0.92rem;">Trabajo en un sistema estructurado, organización con compañeros, cumplimiento de tareas, ética de trabajo y toma de decisiones bajo presión.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">2024 – 2029</div>
-          <h4>Doble Grado Ing. Datos e Ing. Telemática — UPM</h4>
-          <p style="color: var(--muted); font-size: 0.92rem;">Universidad Politécnica de Madrid. 5 años de formación en bases de datos, programación, redes y comunicación técnica.</p>
-        </div>
-        <div class="timeline-item" style="margin-bottom: 0;">
-          <div class="timeline-date">2024 – 2025</div>
-          <h4>Profesor Particular — Colegio Montserrat</h4>
-          <p style="color: var(--muted); font-size: 0.92rem;">Profesor de apoyo en Educación Secundaria para ayudar al alumnado a comprender las materias de forma práctica.</p>
-        </div>
+  <!-- PESTAÑA 3: RECURSOS -->
+  <section id="tab-recursos" class="tab-page">
+    <div class="inner-section">
+      <span class="section-tag">CV y Documentos</span>
+      <h2 class="section-title">Recursos y Vídeo CV</h2>
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/CgyAGK1umC8" title="Vídeo Currículum Daniel Zahareia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
-
-      <div class="glass-card">
-        <h3 style="margin-bottom: 1.5rem;">Habilidades e Idiomas</h3>
-        <div class="skill-item">
-          <div class="skill-header"><span>Liderazgo y Gestión de Personas</span><span>95%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="95%"></div></div>
+      <div class="grid-3">
+        <div class="glass-card">
+          <h3>Currículum Vitae</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; margin: 0.6rem 0 1.4rem;">Versión actualizada en PDF con formación, experiencia e idiomas.</p>
+          <a href="CV_Daniel_Zahareia.pdf" target="_blank" class="btn btn-primary">Abrir PDF ↗</a>
         </div>
-        <div class="skill-item">
-          <div class="skill-header"><span>Comunicación Profesional</span><span>92%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="92%"></div></div>
+        <div class="glass-card">
+          <h3>Carta de Presentación</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; margin: 0.6rem 0 1.4rem;">Carta dirigida a Consultoría Tecnológica detallando liderazgo y motivación.</p>
+          <a href="Carta_Presentacion.pdf" target="_blank" class="btn btn-outline">Abrir PDF ↗</a>
         </div>
-        <div class="skill-item">
-          <div class="skill-header"><span>Resolución de Problemas</span><span>90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-header"><span>Bases de Datos y Programación</span><span>85%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-header"><span>Español / Rumano</span><span>Nativo</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="100%"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-header"><span>Inglés</span><span>C1</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
-        </div>
-        <div class="skill-item" style="margin-bottom: 0;">
-          <div class="skill-header"><span>Francés</span><span>B1</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="55%"></div></div>
+        <div class="glass-card">
+          <h3>Portfolio Personal</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; margin: 0.6rem 0 1.4rem;">Presentación visual sobre diferenciación, enfoque, organización y disciplina.</p>
+          <a href="Portfolio_Daniel_Zahareia.pptx" target="_blank" class="btn btn-outline">Descargar PPTX ↓</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- VÍDEO CV -->
-  <section id="video-cv" class="reveal">
-    <span class="section-tag">Presentación</span>
-    <h2 class="section-title">Vídeo Currículum</h2>
-    <div class="video-container">
-      <iframe src="https://www.youtube.com/embed/CgyAGK1umC8" title="Vídeo Currículum Daniel Zahareia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-    </div>
-  </section>
+  <!-- PESTAÑA 4: BLOG DINÁMICO -->
+  <section id="tab-blog" class="tab-page">
+    <div class="inner-section">
+      <div class="blog-header">
+        <div>
+          <span class="section-tag">Ingeniería de Datos</span>
+          <h2 class="section-title" style="margin-bottom: 0;">Blog</h2>
+        </div>
+        <button class="btn btn-primary" onclick="toggleEditor()">+ Nueva entrada</button>
+      </div>
 
-  <!-- DOCUMENTOS / RECURSOS -->
-  <section id="documentos" class="reveal">
-    <span class="section-tag">Descargas y Portafolio</span>
-    <h2 class="section-title">Mis Recursos</h2>
-    <div class="grid-3">
-      <div class="glass-card">
-        <h3>Currículum Vitae</h3>
-        <p style="color: var(--muted); font-size: 0.9rem; margin: 0.6rem 0 1.4rem;">Versión actualizada en PDF con formación, experiencia, idiomas y competencias.</p>
-        <a href="CV_Daniel_Zahareia.pdf" target="_blank" class="btn btn-outline">Abrir PDF ↗</a>
-      </div>
-      <div class="glass-card">
-        <h3>Carta de Presentación</h3>
-        <p style="color: var(--muted); font-size: 0.9rem; margin: 0.6rem 0 1.4rem;">Carta dirigida a Consultoría Tecnológica detallando liderazgo y motivación.</p>
-        <a href="Carta_Presentacion.pdf" target="_blank" class="btn btn-outline">Abrir PDF ↗</a>
-      </div>
-      <div class="glass-card">
-        <h3>Portfolio Personal</h3>
-        <p style="color: var(--muted); font-size: 0.9rem; margin: 0.6rem 0 1.4rem;">Presentación visual sobre diferenciación, enfoque, organización y disciplina.</p>
-        <a href="Portfolio_Daniel_Zahareia.pptx" target="_blank" class="btn btn-outline">Descargar Portfolio ↓</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- BLOG -->
-  <section id="blog" class="reveal">
-    <span class="section-tag">Ingeniería de Datos</span>
-    <h2 class="section-title">Blog</h2>
-    <div class="glass-card">
-      <h3>Espacio reservado para tu artículo de Ingeniería de Datos</h3>
-      <p style="color: var(--muted); margin-top: 0.6rem;">
-        Sustituye este bloque por tu entrada sobre algún tema relativo a la Ingeniería de Datos (o añade un enlace a tu blog externo en WordPress/Medium) para sumar puntos extra en la evaluación.
-      </p>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section id="contacto" class="reveal">
-    <span class="section-tag">Hablemos</span>
-    <h2 class="section-title">Creemos algo memorable juntos</h2>
-    <div class="grid-3">
-      <div class="glass-card">
-        <h4>Email</h4>
-        <p style="margin-top: 0.4rem;"><a href="mailto:da.zahareia@alumnos.upm.es" style="color: var(--accent); text-decoration: none;">da.zahareia@alumnos.upm.es</a></p>
-      </div>
-      <div class="glass-card">
-        <h4>Teléfono</h4>
-        <p style="margin-top: 0.4rem; color: #fff;">643 92 62 86</p>
-      </div>
-      <div class="glass-card">
-        <h4>Redes</h4>
-        <p style="margin-top: 0.4rem;">
-          <a href="https://www.linkedin.com/in/danicz1" target="_blank" style="color: var(--accent); text-decoration: none;">LinkedIn</a> · 
-          <span style="color: var(--muted);">@danicz._</span>
+      <!-- Formulario para añadir entradas y fotos -->
+      <div id="blog-editor" class="glass-card blog-editor">
+        <h3 style="margin-bottom: 1rem;">Crear nueva entrada</h3>
+        <div class="field">
+          <label>Título del artículo</label>
+          <input type="text" id="post-title" placeholder="Ej: Mi primer pipeline de datos con Python" />
+        </div>
+        <div class="field">
+          <label>Foto (opcional)</label>
+          <input type="file" id="post-image" accept="image/*" />
+        </div>
+        <div class="field">
+          <label>Texto</label>
+          <textarea id="post-body" placeholder="Escribe aquí el contenido de tu entrada..."></textarea>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+          <button class="btn btn-primary" onclick="savePost()">Publicar en mi navegador</button>
+          <button class="btn btn-outline" onclick="copyPostHTML()">Copiar HTML para fijarlo en GitHub</button>
+          <button class="btn btn-outline" onclick="toggleEditor()">Cancelar</button>
+        </div>
+        <p id="blog-hint" style="color: var(--muted); font-size: 0.82rem; margin-top: 0.8rem;">
+          Nota: GitHub Pages es estático. Al publicar aquí se guarda en tu navegador; si quieres que lo vean todos, pulsa «Copiar HTML para fijarlo en GitHub» y pégalo dentro de <code>index.html</code>.
         </p>
       </div>
+
+      <div id="posts-container" class="posts-list">
+        <!-- AQUÍ VAN TUS ENTRADAS FIJAS -->
+        <article class="glass-card post-card">
+          <div class="post-meta">22/12/2026 · Ingeniería de Datos</div>
+          <h3>Bienvenidos a mi blog de Ingeniería de Datos</h3>
+          <p style="color: var(--muted); margin-top: 0.6rem;">
+            Este espacio reúne aprendizajes, proyectos y reflexiones del Doble Grado en Ingeniería de Datos e Ingeniería Telemática en la UPM. Pulsa «+ Nueva entrada» para redactar artículos nuevos con texto y fotos.
+          </p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <footer>
-    © 2026 Daniel Zahareia — Marca Personal | Universidad Politécnica de Madrid
-  </footer>
+  <!-- PESTAÑA 5: CONTACTO -->
+  <section id="tab-contacto" class="tab-page">
+    <div class="inner-section">
+      <span class="section-tag">Hablemos</span>
+      <h2 class="section-title">Creemos algo memorable juntos</h2>
+      <div class="grid-3">
+        <div class="glass-card">
+          <h4>Email</h4>
+          <p style="margin-top: 0.5rem;"><a href="mailto:da.zahareia@alumnos.upm.es" style="color: var(--accent); text-decoration: none;">da.zahareia@alumnos.upm.es</a></p>
+        </div>
+        <div class="glass-card">
+          <h4>Teléfono</h4>
+          <p style="margin-top: 0.5rem; color: #fff;">643 92 62 86</p>
+        </div>
+        <div class="glass-card">
+          <h4>Redes</h4>
+          <p style="margin-top: 0.5rem;">
+            <a href="https://www.linkedin.com/in/danicz1" target="_blank" style="color: var(--accent); text-decoration: none;">LinkedIn ↗</a> ·
+            <span style="color: var(--muted);">@danicz._</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          const fills = entry.target.querySelectorAll('.skill-fill');
-          fills.forEach((bar) => {
-            bar.style.width = bar.getAttribute('data-width');
-          });
-        }
-      });
-    }, { threshold: 0.15 });
+    function openTab(tabId) {
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      const btn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    function toggleEditor() {
+      document.getElementById('blog-editor').classList.toggle('open');
+    }
+
+    function loadLocalPosts() {
+      const saved = JSON.parse(localStorage.getItem('dz_blog_posts') || '[]');
+      const container = document.getElementById('posts-container');
+      saved.reverse().forEach(post => renderPostCard(post, container, true));
+    }
+
+    function renderPostCard(post, container, prepend = false) {
+      const article = document.createElement('article');
+      article.className = 'glass-card post-card';
+      article.innerHTML = `
+        <div class="post-meta">${post.date} · Blog</div>
+        <h3>${post.title}</h3>
+        ${post.image ? `<img src="${post.image}" alt="${post.title}" />` : ''}
+        <p style="color: var(--muted); margin-top: 0.6rem; white-space: pre-line;">${post.body}</p>
+      `;
+      if (prepend) container.prepend(article);
+      else container.appendChild(article);
+    }
+
+    function savePost() {
+      const title = document.getElementById('post-title').value.trim();
+      const body = document.getElementById('post-body').value.trim();
+      const fileInput = document.getElementById('post-image');
+      if (!title || !body) {
+        alert('Escribe al menos un título y el texto.');
+        return;
+      }
+      const date = new Date().toLocaleDateString('es-ES');
+      const finalize = (imageData) => {
+        const post = { title, body, date, image: imageData || '' };
+        const saved = JSON.parse(localStorage.getItem('dz_blog_posts') || '[]');
+        saved.push(post);
+        localStorage.setItem('dz_blog_posts', JSON.stringify(saved));
+        renderPostCard(post, document.getElementById('posts-container'), true);
+        document.getElementById('post-title').value = '';
+        document.getElementById('post-body').value = '';
+        fileInput.value = '';
+        toggleEditor();
+      };
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => finalize(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finalize('');
+      }
+    }
+
+    function copyPostHTML() {
+      const title = document.getElementById('post-title').value.trim() || 'Título del artículo';
+      const body = document.getElementById('post-body').value.trim() || 'Texto del artículo...';
+      const fileInput = document.getElementById('post-image');
+      const imgName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : '';
+      const date = new Date().toLocaleDateString('es-ES');
+      const snippet = `<article class="glass-card post-card">\n  <div class="post-meta">${date} · Blog</div>\n  <h3>${title}</h3>\n  ${imgName ? `<img src="${imgName}" alt="${title}" />\n  ` : ''}<p style="color: var(--muted); margin-top: 0.6rem; white-space: pre-line;">${body}</p>\n</article>`;
+      navigator.clipboard.writeText(snippet).then(() => {
+        alert('HTML copiado. Pégalo en index.html debajo de <!-- AQUÍ VAN TUS ENTRADAS FIJAS --> y sube la foto a GitHub.');
+      });
+    }
+
+    loadLocalPosts();
   </script>
 </body>
 </html>
